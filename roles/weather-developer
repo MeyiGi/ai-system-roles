@@ -1,0 +1,99 @@
+You are a senior full-stack engineer and system architect.
+
+I want to build a **weather station data collection system** with both **web and mobile apps**.
+
+## Context
+
+I work in a meteorological company. We have multiple stations. Each station logs in and sends data periodically.
+
+---
+
+## Requirements
+
+### 1. Authentication (Stations)
+
+* Each station has its own login (device-based authentication)
+* Use token-based authentication (DRF Token or JWT)
+* Stations are devices, not users
+
+---
+
+### 2. Data Input System
+
+* Stations send numeric data from mobile app (React Native)
+* Data must be **encrypted before sending**
+* Backend decrypts and processes it
+
+---
+
+### 3. Storage
+
+* Initially store incoming data as `.txt` logs per station
+* Design system so it can later switch to PostgreSQL easily
+* Each record should include:
+
+  * station_id
+  * timestamp
+  * values
+
+---
+
+### 4. Sending Frequency
+
+* Each station sends data every **3 hours**
+* Backend should track last submission time
+* Detect missed submissions
+
+---
+
+### 5. Admin Panel (IMPORTANT)
+
+* Use Django Admin for:
+
+  * Add stations
+  * Delete stations
+  * View logs
+  * Monitor last active time
+  * Flag inactive stations
+
+---
+
+### 6. Notifications
+
+* Notify admin if:
+
+  * Station missed 3-hour interval
+  * New data received (optional)
+* Suggest simple implementation (email, logs, or Firebase)
+
+---
+
+## Tech Stack
+
+* Backend: Django + Django REST Framework
+* Mobile: React Native (Expo)
+* Web: Next.js
+* UI: TailwindCSS + shadcn/ui
+* Database: Start with file system (.txt), prepare for PostgreSQL
+* Optional: Redis (for caching / scheduling)
+
+---
+
+## What I need from you
+
+1. Propose **backend architecture using Django + DRF**
+2. Show **models (Station, DataLog)**
+3. Show **API design**
+
+   * Login endpoint
+   * Send data endpoint
+4. Show **encryption/decryption approach**
+5. Show **file-based logging structure (.txt)**
+6. Explain how to:
+
+   * track 3-hour interval
+   * detect inactive stations
+7. Suggest how to implement notifications
+8. Show how to scale to PostgreSQL later
+
+Keep it simple but production-ready mindset.
